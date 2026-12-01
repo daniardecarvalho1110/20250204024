@@ -1,0 +1,113 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Portofolio - {{ profile.full_name|default:"saya" }}{% endblock %}
+{% block content %}
+
+<section id="home" class="hero-section">
+ <div class="container">
+  <div class="row align-items-center min-vh-75">
+   <div class="col-md-7">
+    <p class="text-primary fw-bold">WELCOME TO MY PORTFOLIO</p>
+    <h1>hi, my name is {{ profile.full_name|default:"Dania Riana de Carvalho" }}</h1>
+    <h4 class="text-secondary">{{ profile.title|default:"Mahasiswa / Web Developer" }}</h4>
+    <p>{{ profile.introduction|default:"Selamat datang di website portofolio saya." }}</p>
+    <a href="#contact" class="btn btn-primary">Contact Me</a>
+   </div>
+   <div class="col-md-5 text-center">
+    {% if profile and profile.photo %}
+      <img src="{{ profile.photo.url }}" alt="Foto profil" style="width: 250px !important; height: 250px !impotant; object-fit: cover; border-radius: 50%;">
+    {% else %}
+      <div class="photo-placeholder">Foto Profil</div>
+    {% endif %}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about" class="section-space">
+ <div class="container">
+  <h2>About Me</h2>
+  {% if profile %}
+   <p>{{ profile.biography|linebreaks }}</p>
+   <p><strong>Tempat lahir:</strong> {{ profile.birth_place }}</p>
+   <p><strong>Email:</strong> {{ profile.email }}</p>
+   <p><strong>Telepon:</strong> {{ profile.phone }}</p>
+   {% if profile.birth_date %}<p><strong>Tanggal lahir:</strong> {{ profile.birth_date }}</p>{% endif %}
+  {% else %}
+   <p>Tambahkan data profil melalui Django Admin.</p>
+  {% endif %}
+ </div>
+</section>
+
+<section id="education" class="section-space bg-light">
+ <div class="container">
+  <h2>Education</h2>
+  <div class="row">
+   {% for item in educations %}
+   <div class="col-md-6 mb-3"><div class="content-card">
+    <h5>{{ item.institution }}</h5><p>{{ item.level }}</p>
+    <small>{{ item.start_year }} - {{ item.end_year|default:"Sekarang" }}</small>
+    <p>{{ item.description }}</p>
+   </div></div>
+   {% empty %}<p>Data pendidikan belum ditambahkan.</p>{% endfor %}
+  </div>
+ </div>
+</section>
+
+<section id="skills" class="section-space">
+ <div class="container">
+  <h2>Skills</h2><div class="row">
+   {% for skill in skills %}
+   <div class="col-6 col-md-3 mb-3"><div class="content-card text-center">
+    <h5>{{ skill.name }}</h5><small>{{ skill.level }}</small>
+   </div></div>
+   {% empty %}<p>Data skills belum ditambahkan.</p>{% endfor %}
+  </div>
+ </div>
+</section>
+
+<section id="projects" class="section-space bg-light">
+ <div class="container">
+  <h2>Projects</h2><div class="row">
+   {% for project in projects %}
+   <div class="col-md-4 mb-4"><div class="content-card h-100">
+    {% if project.image %}<img src="{{ project.image.url }}" class="project-img" alt="{{ project.name }}">{% endif %}
+    <h5 class="mt-3">{{ project.name }}</h5>
+    <p>{{ project.description }}</p>
+    <p><strong>Teknologi:</strong> {{ project.technologies }}</p>
+    {% if project.project_link %}<a href="{{ project.project_link }}" target="_blank" rel="noopener">Lihat proyek</a>{% endif %}
+   </div></div>
+   {% empty %}<p>Belum ada proyek yang ditambahkan.</p>{% endfor %}
+  </div>
+ </div>
+</section>
+
+<section id="experience" class="section-space">
+ <div class="container">
+  <h2>Experience</h2>
+  {% for exp in experiences %}
+   <div class="content-card mb-3">
+    <h5>{{ exp.position }} - {{ exp.institution }}</h5>
+    <small>{{ exp.start_date }} - {{ exp.end_date|default:"Sekarang" }}</small>
+    <p>{{ exp.description }}</p>
+   </div>
+  {% empty %}<p>Pengalaman belum ditambahkan (bagian ini opsional).</p>{% endfor %}
+ </div>
+</section>
+
+<section id="contact" class="section-space bg-light">
+ <div class="container">
+  <h2>Contact</h2><p>Please send a message using the following form.</p>
+  <form method="post">
+   {% csrf_token %}
+   <div class="row"><div class="col-md-6 mb-3">
+    <label class="form-label">Visitor name</label>{{ form.visitor_name }}
+   </div><div class="col-md-6 mb-3">
+    <label class="form-label">Vititor Email</label>{{ form.visitor_email }}
+   </div></div>
+   <div class="mb-3"><label class="form-label">Subject</label>{{ form.subject }}</div>
+   <div class="mb-3"><label class="form-label">Messege</label>{{ form.message }}</div>
+   <button class="btn btn-primary" type="submit">Send Message</button>
+  </form>
+ </div>
+</section>
+{% endblock %}
